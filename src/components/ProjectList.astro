@@ -3,16 +3,22 @@ import type { CollectionEntry } from 'astro:content';
 import L from './L.astro';
 
 interface Props {
-  items: CollectionEntry<'projects'>[];
+  items: (CollectionEntry<'projects'> | CollectionEntry<'research'>)[];
 }
 const { items } = Astro.props;
+const entries = [...items].sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 ---
 <ul class="projects">
-  {items.map((p) => (
-    <li>
-      <a class="u proj-name" href={p.data.url} rel="noopener">{p.data.name}</a>
-      {p.data.tag && <span class="proj-tag">{p.data.tag}</span>}
-      <span class="proj-desc">— <L en={p.data.en} zh={p.data.zh} /></span>
-    </li>
-  ))}
+  {entries.map(({ data }) => {
+    const Title = data.url ? 'a' : 'span';
+    return (
+      <li>
+        <Title class:list={['proj-name', { u: data.url }]} href={data.url} rel={data.url ? 'noopener' : undefined}>
+          <span data-lang="en">{data.name}</span><span data-lang="zh">{data.nameZh ?? data.name}</span>
+        </Title>
+        {data.tag && <span class="proj-tag">{data.tag}</span>}
+        <span class="proj-desc"><L en={data.en} zh={data.zh} /></span>
+      </li>
+    );
+  })}
 </ul>

@@ -12,8 +12,17 @@ export const ui = {
   about: { en: 'About', zh: '关于' },
   news: { en: 'News', zh: '动态' },
   publications: { en: 'Publications', zh: '论文' },
+  research: { en: 'Research', zh: '研究' },
+  labResearch: { en: 'Lab Research', zh: '实验室研究经历' },
   projects: { en: 'Projects', zh: '项目' },
+  personalProjects: { en: 'Personal Projects', zh: '个人项目' },
   contact: { en: 'Contact', zh: '联系' },
   builtWith: { en: 'Built with', zh: '由 Astro 构建' },
   lastUpdated: { en: 'Last updated', zh: '最近更新' },
+} satisfies Record<string, Bi>;
+
+export const projectGroups = {
+  robotics: { en: 'Embodied AI & robotics', zh: '具身智能与机器人' },
+  vision: { en: 'Vision & interaction', zh: '视觉与交互' },
+  tools: { en: 'Systems & research tools', zh: '系统与科研工具' },
 } satisfies Record<string, Bi>;

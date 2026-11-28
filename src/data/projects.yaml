@@ -1,21 +1,80 @@
-# 项目列表 —— 新的加在最上面。tag 可省略（显示为小号等宽字体标签）。
-- id: paper4qi
-  name: "paper4qi"
-  url: "https://github.com/xiaoshecode/paper4qi"
-  tag: "Python"
-  en: "A searchable library of quantum computing literature (IEEE QCE & TQE)."
-  zh: "量子计算文献库：收录 QCE / TQE 论文，支持检索、统计与研究脉络梳理。"
+# order 控制同一分类内的展示顺序。
+- id: openpi-libero
+  group: robotics
+  order: 1
+  name: "MuJoCo policy evaluation"
+  nameZh: "MuJoCo 机器人策略评测"
+  url: "https://github.com/xiaoshecode/openpi-libero-demo"
+  en: "Ran the Pi0 policy in a closed loop on LIBERO-Spatial manipulation tasks."
+  zh: "在 LIBERO-Spatial 机械臂任务中跑通 Pi0 策略推理与动作执行的闭环。"
 
-- id: cuquantum-benchmark
-  name: "cuquantum_benchmark_init"
-  url: "https://github.com/xiaoshecode/cuquantum_benchmark_init"
-  tag: "Python"
-  en: "Benchmarks for cuQuantum-based quantum circuit simulation."
-  zh: "基于 cuQuantum 的量子线路模拟基准测试。"
+- id: drone-rings
+  group: robotics
+  order: 2
+  name: "Drone ring traversal"
+  nameZh: "无人机视觉穿环"
+  url: "https://github.com/xiaoshecode/wurenji/tree/dev_passing_ring"
+  en: "Detected rings with OpenCV and used ROS to guide the drone through them."
+  zh: "用 OpenCV 定位圆环，通过 ROS 控制无人机对准并穿越。"
+
+- id: robot-vision
+  group: robotics
+  order: 3
+  name: "Robot visual navigation"
+  nameZh: "机器人视觉导航"
+  url: "https://github.com/xiaoshecode/robot-vision-motion-control"
+  en: "Estimated the robot’s pose from AprilTags and guided it to waypoints."
+  zh: "用 AprilTag 估计机器人位姿，引导机器人抵达指定航点。"
+
+- id: ion-localization
+  group: vision
+  order: 1
+  name: "Ion localization"
+  nameZh: "离子图像定位"
+  url: "https://github.com/xiaoshecode/iondetection"
+  en: "Fine-tuned a vision–language model to locate ion centers in fluorescence images."
+  zh: "微调视觉语言模型，在荧光图像中定位离子中心。"
+
+- id: fast-rcnn
+  group: vision
+  order: 2
+  name: "Pedestrian detection"
+  nameZh: "高分辨率行人检测"
+  url: "https://github.com/xiaoshecode/fast-rcnn-pedestrian-detection"
+  en: "Applied Fast R-CNN to overlapping image tiles and merged duplicate detections."
+  zh: "用 Fast R-CNN 分块检测行人，合并相邻图块的重复检测框。"
 
 - id: seeso4keyboard
-  name: "seeso4keyboard"
+  group: vision
+  order: 3
+  name: "SeeSo gaze input"
+  nameZh: "SeeSo 眼动输入"
   url: "https://github.com/xiaoshecode/seeso4keyboard"
-  tag: "C++"
-  en: "Keyboard utility project, summer 2023."
-  zh: "键盘工具项目（2023 年夏季）。"
+  en: "Logged gaze in summer 2023 and added a dwell-to-type demo in 2026."
+  zh: "2023 年夏季开发视线记录功能，2026 年补充注视停留选键演示。"
+
+- id: mips
+  group: tools
+  order: 1
+  name: "MIPS pipeline"
+  nameZh: "MIPS 流水线处理器"
+  url: "https://github.com/xiaoshecode/mips-pipeline-processor"
+  en: "Designed a five-stage core with forwarding, stalls, and branch flushing in July 2022."
+  zh: "2022 年 7 月设计五级流水线，实现数据转发、阻塞与分支冲刷。"
+
+- id: paper4qi
+  group: tools
+  order: 2
+  name: "paper4qi"
+  url: "https://github.com/xiaoshecode/paper4qi"
+  en: "A searchable library of quantum computing literature (IEEE QCE & TQE)."
+  zh: "收录 IEEE QCE 与 TQE 的量子计算论文，支持检索与统计。"
+
+- id: cuquantum-benchmark
+  group: tools
+  order: 3
+  name: "cuQuantum benchmarks"
+  nameZh: "cuQuantum 基准测试"
+  url: "https://github.com/xiaoshecode/cuquantum_benchmark_init"
+  en: "Benchmarks for cuQuantum-based quantum circuit simulation."
+  zh: "基于 cuQuantum 的量子线路模拟基准测试。"

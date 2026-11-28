@@ -3,7 +3,7 @@
 // 日常维护不需要动这里 —— 改内容去 src/data/，加板块才需要在此加两行。
 import { getCollection, getEntry } from 'astro:content';
 import { site } from '../data/site';
-import { ui } from '../i18n';
+import { projectGroups, ui } from '../i18n';
 import Base from '../components/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -11,12 +11,17 @@ import Section from '../components/Section.astro';
 import NewsList from '../components/NewsList.astro';
 import PubList from '../components/PubList.astro';
 import ProjectList from '../components/ProjectList.astro';
+import L from '../components/L.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 
 const news = await getCollection('news');            // 文件顺序即展示顺序
 const publications = await getCollection('publications');
+const research = await getCollection('research');
 const projects = await getCollection('projects');
+const groups = Object.entries(projectGroups).map(([key, title]) => ({
+  title, items: projects.filter((project) => project.data.group === key),
+}));
 const bioEn = await getEntry('profile', 'en');
 const bioZh = await getEntry('profile', 'zh');
 
@@ -33,8 +38,16 @@ const titleZh = `${site.name.zh} · ${site.tagline.zh}`;
     <Section id="publications" title={ui.publications}>
       <PubList items={publications} />
     </Section>
-    <Section id="projects" title={ui.projects}>
-      <ProjectList items={projects} />
+    <Section id="research" title={ui.labResearch}>
+      <ProjectList items={research} />
+    </Section>
+    <Section id="projects" title={ui.personalProjects}>
+      {groups.filter(({ items }) => items.length > 0).map(({ title, items }) => (
+        <div class="project-group">
+          <h3><L en={title.en} zh={title.zh} /></h3>
+          <ProjectList items={items} />
+        </div>
+      ))}
     </Section>
     <Section id="contact" title={ui.contact}>
       <Contact />

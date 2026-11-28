@@ -27,19 +27,30 @@ const publications = defineCollection({
   }),
 });
 
+const projectEntry = z.object({
+  order: z.number().int().default(99),
+  name: z.string(),
+  nameZh: z.string().optional(),
+  en: z.string(),
+  zh: z.string(),
+  tag: z.string().optional(),
+});
+
 const projects = defineCollection({
   loader: file('src/data/projects.yaml'),
-  schema: z.object({
-    name: z.string(),
-    url: z.string(),
-    tag: z.string().optional(),
-    en: z.string(),
-    zh: z.string(),
+  schema: projectEntry.extend({
+    group: z.enum(['robotics', 'vision', 'tools']).default('tools'),
+    url: z.string().url(),
   }),
+});
+
+const research = defineCollection({
+  loader: file('src/data/research.yaml'),
+  schema: projectEntry.extend({ url: z.string().url().optional() }),
 });
 
 const profile = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/data/profile' }),
 });
 
-export const collections = { news, publications, projects, profile };
+export const collections = { news, publications, research, projects, profile };

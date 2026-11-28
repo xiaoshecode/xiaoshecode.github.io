@@ -14,7 +14,8 @@
 | 个人简介 | `src/data/profile/zh.md` 与 `en.md` |
 | 加一条动态 | `src/data/news.yaml` 顶部加一段 |
 | 加一篇论文 | `src/data/publications.yaml` 顶部加一段（缩略图放 `public/papers/`，可省略 `image`） |
-| 加一个项目 | `src/data/projects.yaml` 顶部加一段 |
+| 更新个人项目 | `src/data/projects.yaml` 按 `group` 分类，同组按 `order` 从小到大展示 |
+| 更新实验室研究经历 | `src/data/research.yaml` 填写中英文公开简介，可附公开论文链接 |
 | 板块标题等固定文案 | `src/i18n.ts` |
 
 数据字段有 zod 类型校验（`src/content.config.ts`），写错字段 `npm run build` 会直接报错并指出位置。

@@ -1,0 +1,20 @@
+- id: quctrl-bell
+  order: 1
+  name: "QuCtrl-BELL"
+  url: "https://arxiv.org/abs/2605.22433"
+  en: "Built a Python control language and compiler for real-time feedback across trapped-ion control boards."
+  zh: "开发 Python 实验控制语言和编译器，支持离子阱控制板之间的实时反馈。"
+
+- id: undergraduate-thesis
+  order: 2
+  name: "Trapped-ion control electronics"
+  nameZh: "离子阱控制电子学"
+  en: "For my 2024 undergraduate thesis, I implemented RF mixing and prototyped a leading-edge discriminator board."
+  zh: "在 2024 年本科毕设中实现射频混频输出，设计并测试前沿甄别板原型。"
+
+- id: timing
+  order: 3
+  name: "Timing and synchronization"
+  nameZh: "实验时序与同步"
+  en: "Generated mains-synchronous compensation signals on an FPGA and set up a PYNQ experiment sequencer."
+  zh: "用 FPGA 生成与工频同步的补偿信号，搭建基于 PYNQ 的实验时序控制环境。"

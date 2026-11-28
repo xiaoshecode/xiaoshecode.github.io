@@ -32,8 +32,8 @@
   name: "Ion localization"
   nameZh: "离子图像定位"
   url: "https://github.com/xiaoshecode/iondetection"
-  en: "Fine-tuned a vision–language model to locate ion centers in fluorescence images."
-  zh: "微调视觉语言模型，在荧光图像中定位离子中心。"
+  en: "Joint work with Fantong Xia on fine-tuning a vision–language model to locate ion centers in fluorescence images."
+  zh: "与 Fantong Xia 合作，微调视觉语言模型以定位荧光图像中的离子中心。"
 
 - id: fast-rcnn
   group: vision

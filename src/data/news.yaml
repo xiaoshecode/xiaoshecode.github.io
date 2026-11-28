@@ -2,12 +2,8 @@
 # date 用 "YYYY-MM" 格式；link 为可选。
 - id: n-2026-11-projects
   date: "2026-11"
-  en: "I updated the write-ups and code links for several personal projects, including MuJoCo robot simulation and ion localization."
-  zh: "更新了 MuJoCo 机器人仿真、离子图像定位等个人项目的介绍和代码链接。"
-  link:
-    url: "#projects"
-    en: "View projects"
-    zh: "查看项目"
+  en: 'Updated entries on <a class="u" href="#projects">personal projects</a> and <a class="u" href="#research">lab research</a>.'
+  zh: '更新了部分<a class="u" href="#projects">个人项目</a>和<a class="u" href="#research">实验室研究经历</a>。'
 
 - id: n-2026-09-homepage
   date: "2026-09"

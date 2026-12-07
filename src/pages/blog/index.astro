@@ -1,0 +1,26 @@
+---
+import { getBlogPosts } from '../../data/blog';
+import { site } from '../../data/site';
+import { ui } from '../../i18n';
+import Base from '../../components/Base.astro';
+import Header from '../../components/Header.astro';
+import BlogList from '../../components/BlogList.astro';
+import L from '../../components/L.astro';
+import Footer from '../../components/Footer.astro';
+
+const posts = await getBlogPosts();
+const titleEn = `${ui.blog.en} · ${site.name.en}`;
+const titleZh = `${ui.blog.zh} · ${site.name.zh}`;
+---
+<Base titleEn={titleEn} titleZh={titleZh} descEn={ui.blogIntro.en} descZh={ui.blogIntro.zh}>
+  <Header isHome={false} activeNav="blog" />
+  <main class="wrap blog-page">
+    <p class="blog-back">
+      <a class="u" href="/"><L en={ui.backHome.en} zh={ui.backHome.zh} /></a>
+    </p>
+    <h1 class="blog-page-title"><L en={ui.blog.en} zh={ui.blog.zh} /></h1>
+    <p class="blog-page-intro"><L en={ui.blogIntro.en} zh={ui.blogIntro.zh} /></p>
+    <BlogList posts={posts} />
+  </main>
+  <Footer />
+</Base>

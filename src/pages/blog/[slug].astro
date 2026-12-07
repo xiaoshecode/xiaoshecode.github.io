@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import { getBlogPosts, type BlogPost } from '../../data/blog';
+import { site } from '../../data/site';
+import { ui } from '../../i18n';
+import Base from '../../components/Base.astro';
+import Header from '../../components/Header.astro';
+import L from '../../components/L.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+const { post } = Astro.props;
+const { Content: ContentEn } = await render(post.en);
+const { Content: ContentZh } = await render(post.zh);
+
+const titleEn = `${post.en.data.title} · ${site.name.en}`;
+const titleZh = `${post.zh.data.title} · ${site.name.zh}`;
+---
+<Base
+  titleEn={titleEn}
+  titleZh={titleZh}
+  descEn={post.en.data.summary}
+  descZh={post.zh.data.summary}
+>
+  <Header isHome={false} activeNav="blog" />
+  <main class="wrap blog-page">
+    <p class="blog-back">
+      <a class="u" href="/#blog"><L en={ui.backHome.en} zh={ui.backHome.zh} /></a>
+    </p>
+    <article class="post">
+      <header class="post-head">
+        <h1 class="post-title">
+          <L en={post.en.data.title} zh={post.zh.data.title} />
+        </h1>
+        <div class="post-meta">
+          <time>{post.date}</time>
+          {(post.en.data.tags.length > 0 || post.zh.data.tags.length > 0) && (
+            <div class="blog-tags">
+              <span data-lang="en">
+                {post.en.data.tags.map((tag) => <span class="proj-tag blog-tag">{tag}</span>)}
+              </span>
+              <span data-lang="zh">
+                {post.zh.data.tags.map((tag) => <span class="proj-tag blog-tag">{tag}</span>)}
+              </span>
+            </div>
+          )}
+        </div>
+      </header>
+      <div class="post-body prose" data-lang="en">
+        <ContentEn />
+      </div>
+      <div class="post-body prose" data-lang="zh">
+        <ContentZh />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Base>

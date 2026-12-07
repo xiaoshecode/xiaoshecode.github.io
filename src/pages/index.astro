@@ -2,6 +2,7 @@
 // 唯一页面：从数据层取内容，组装组件。
 // 日常维护不需要动这里 —— 改内容去 src/data/，加板块才需要在此加两行。
 import { getCollection, getEntry } from 'astro:content';
+import { getBlogPosts } from '../data/blog';
 import { site } from '../data/site';
 import { projectGroups, ui } from '../i18n';
 import Base from '../components/Base.astro';
@@ -11,6 +12,7 @@ import Section from '../components/Section.astro';
 import NewsList from '../components/NewsList.astro';
 import PubList from '../components/PubList.astro';
 import ProjectList from '../components/ProjectList.astro';
+import BlogList from '../components/BlogList.astro';
 import L from '../components/L.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -19,6 +21,7 @@ const news = (await getCollection('news')).sort((a, b) => b.data.date.localeComp
 const publications = await getCollection('publications');
 const research = await getCollection('research');
 const projects = await getCollection('projects');
+const posts = await getBlogPosts();
 const groups = Object.entries(projectGroups).map(([key, title]) => ({
   title, items: projects.filter((project) => project.data.group === key),
 }));
@@ -48,6 +51,9 @@ const titleZh = `${site.name.zh} · ${site.tagline.zh}`;
           <ProjectList items={items} />
         </div>
       ))}
+    </Section>
+    <Section id="blog" title={ui.blog}>
+      <BlogList posts={posts} />
     </Section>
     <Section id="contact" title={ui.contact}>
       <Contact />

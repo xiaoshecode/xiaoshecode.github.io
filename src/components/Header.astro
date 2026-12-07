@@ -3,14 +3,27 @@ import { site } from '../data/site';
 import { ui } from '../i18n';
 import L from './L.astro';
 
-const nav = ['about', 'news', 'publications', 'research', 'projects', 'contact'] as const;
+const nav = ['about', 'news', 'publications', 'research', 'projects', 'blog', 'contact'] as const;
+
+interface Props {
+  isHome?: boolean;
+  activeNav?: (typeof nav)[number];
+}
+const { isHome = true, activeNav } = Astro.props;
+const prefix = isHome ? '' : '/';
 ---
 <header class="site-header" data-header>
   <div class="wrap header-inner">
-    <a class="brand" href="#top"><span data-lang="en">{site.name.en}</span><span data-lang="zh">{site.name.zh}</span></a>
+    <a class="brand" href={isHome ? '#top' : '/'}><span data-lang="en">{site.name.en}</span><span data-lang="zh">{site.name.zh}</span></a>
     <nav class="site-nav" aria-label="Sections">
       {nav.map((id) => (
-        <a href={`#${id}`}><L en={ui[id].en} zh={ui[id].zh} /></a>
+        <a
+          href={`${prefix}#${id}`}
+          class={activeNav === id ? 'current' : undefined}
+          aria-current={activeNav === id ? 'true' : undefined}
+        >
+          <L en={ui[id].en} zh={ui[id].zh} />
+        </a>
       ))}
     </nav>
     <div class="controls">

@@ -53,4 +53,15 @@ const profile = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/data/profile' }),
 });
 
-export const collections = { news, publications, research, projects, profile };
+const blog = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './src/data/blog' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.string(),
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { news, publications, research, projects, profile, blog };

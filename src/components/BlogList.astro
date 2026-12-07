@@ -1,0 +1,36 @@
+---
+import type { BlogPost } from '../data/blog';
+import L from './L.astro';
+
+interface Props {
+  posts: BlogPost[];
+}
+const { posts } = Astro.props;
+---
+<ul class="blog-list">
+  {posts.map((post) => (
+    <li class="blog-item">
+      <div class="blog-row">
+        <time class="blog-date">{post.date}</time>
+        <div class="blog-main">
+          <a class="blog-title u" href={`/blog/${post.slug}/`}>
+            <L en={post.en.data.title} zh={post.zh.data.title} />
+          </a>
+          <p class="blog-summary">
+            <L en={post.en.data.summary} zh={post.zh.data.summary} />
+          </p>
+          {(post.en.data.tags.length > 0 || post.zh.data.tags.length > 0) && (
+            <div class="blog-tags">
+              <span data-lang="en">
+                {post.en.data.tags.map((tag) => <span class="proj-tag blog-tag">{tag}</span>)}
+              </span>
+              <span data-lang="zh">
+                {post.zh.data.tags.map((tag) => <span class="proj-tag blog-tag">{tag}</span>)}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>

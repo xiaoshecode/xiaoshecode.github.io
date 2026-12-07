@@ -12,6 +12,7 @@ import Section from '../components/Section.astro';
 import NewsList from '../components/NewsList.astro';
 import PubList from '../components/PubList.astro';
 import ProjectList from '../components/ProjectList.astro';
+import HotPapers from '../components/HotPapers.astro';
 import BlogList from '../components/BlogList.astro';
 import L from '../components/L.astro';
 import Contact from '../components/Contact.astro';
@@ -35,6 +36,9 @@ const titleZh = `${site.name.zh} · ${site.tagline.zh}`;
   <Header />
   <main class="wrap" id="top">
     {bioEn && bioZh && <Hero bioEn={bioEn} bioZh={bioZh} />}
+    <Section id="hot-papers" title={ui.hotPapersHeading} reveal={false}>
+      <HotPapers />
+    </Section>
     <Section id="news" title={ui.news}>
       <NewsList items={news} />
     </Section>

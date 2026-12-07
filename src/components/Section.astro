@@ -6,11 +6,10 @@ import L from './L.astro';
 interface Props {
   id: string;
   title: Bi;
-  reveal?: boolean;
 }
-const { id, title, reveal = true } = Astro.props;
+const { id, title } = Astro.props;
 ---
-<section id={id} class:list={['section', { reveal }]}>
-  <h2 class="section-title" id={`${id}-title`}><L en={title.en} zh={title.zh} /></h2>
+<section id={id} class="section reveal">
+  <h2 class="section-title"><L en={title.en} zh={title.zh} /></h2>
   <slot />
 </section>
